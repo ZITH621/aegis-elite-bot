@@ -124,7 +124,9 @@ function isAdmin(member) {
 
 function parseAmount(str) {
   const n = parseInt(str, 10);
-  return isNaN(n) || n <= 0 ? null : n;
+  if (isNaN(n) || n <= 0) return null;
+  if (n > 1000000) return null;
+  return n;
 }
 
 function extractUserId(mention) {
@@ -149,7 +151,7 @@ async function cmdAddPoints(message, args) {
   const targetId = extractUserId(mention);
   if (!targetId) return message.reply("Please mention a valid user.");
   const amount = parseAmount(amountStr);
-  if (!amount) return message.reply("Please provide a valid positive number.");
+  if (!amount) return message.reply("Please provide a valid number between 1 and 1,000,000.");
   let targetMember;
   try {
     targetMember = await message.guild.members.fetch(targetId);
@@ -184,7 +186,7 @@ async function cmdRemovePoints(message, args) {
   const targetId = extractUserId(mention);
   if (!targetId) return message.reply("Please mention a valid user.");
   const amount = parseAmount(amountStr);
-  if (!amount) return message.reply("Please provide a valid positive number.");
+  if (!amount) return message.reply("Please provide a valid number between 1 and 1,000,000.");
   let targetMember;
   try {
     targetMember = await message.guild.members.fetch(targetId);
@@ -302,7 +304,7 @@ client.once(Events.ClientReady, async (c) => {
   console.log(`Aegis Elite is online as ${c.user.tag}`);
   c.user.setPresence({
     status: "online",
-    activities: [{ name: "!help | Points System", type: 3 }],
+    activities: [{ name: "Join Aegis Elite the best alliance today https://discord.gg/eq7dmgk8WK", type: 3 }],
   });
 });
 
